@@ -12,6 +12,36 @@ The code is in `ultra/src/`; paths below are relative to it unless they start wi
 `third-party.json` changed since the last build of the same kind (`build/ultra/built`). `geckokit/docs/disc.md`
 explains how the disc is written.
 
+## How the build works
+
+The retail ISO is never extracted. Each step writes the files it changes to `build/ultra/disc/`, and the new ISO is
+written from the retail disc plus that folder (`build_strikers` in `strikers.sh`):
+
+1. `ultra/title_screen.py`, `title_art.py`, `buttons.py`, `crash_art.py` and `lost_stadium.py` convert our images to
+   C headers in `build/ultra/art/`, and `ultra/pack.py names` writes `packed.h` there.
+2. `ultra/dol_patch.py` compiles `ultra/src/` into `main.dol`. Every word a hook replaces is checked against retail,
+   so a wrong address stops the build. `ultra/boot_dol.py` builds `boot.dol` from the same code plus the loader in
+   `ultra/loader/`, which starts the retail disc (see "boot.dol" below).
+3. `ultra/banner.py` makes the banner. `ultra/sort_samples.py`, `ultra/pack.py` and `ultra/disc_order.py` cut the
+   loading times. `ultra/iso.py` then writes the ISO, leaving out the developer files the game never opens.
+
+Each feature is one file in `ultra/src/features/`, included and called from `ultra/src/ultra.c`.
+
+## Folders
+
+| Path | Contents |
+|---|---|
+| `strikers.sh` | every command |
+| `ultra/` | the build scripts (Python) |
+| `ultra/src/` | the C code that goes into the game; `features/` has one file per feature |
+| `ultra/loader/` | boot.dol's loader program (its pages and art), built on geckokit's loader helpers by `ultra/boot_dol.py` |
+| `tests/` | Dolphin scenarios and screenshots |
+| `docs/` | `ultra.md` (how the mod works), `features.md` (writing a feature), `formats.md` (the game's file formats), `loading.md` (where a match load spends its time, and memory), `reference.md` (unused content, config keys, debug leftovers, cheats, where the tuning numbers live), `ideas.md` (ideas not built yet, and what was left out on purpose) |
+| `research/` | scripts that read the game's formats (chunks, textures, menus, sound) |
+| `third-party.json` | files fetched by `setup`: the game's logo, the Impact font for the title lettering and FatFs for boot.dol, with their sources and SHA-256 |
+| `geckokit/` | [Geckokit](https://github.com/ultra-gc/geckokit), the shared toolkit (submodule) |
+| `dolphin/G4QEJ8.ini` | Dolphin settings for the disc (the game's 16:9 mode) |
+
 ## Features
 
 | Feature | For the player | Code |
@@ -161,6 +191,19 @@ it isn't in `UNUSED`.
 separately.
 
 ## Testing
+
+| Command | What it does |
+|---|---|
+| `./strikers.sh test [scenario ...]` | makes a debug build and plays the scenarios in `tests/scenarios.py` in Dolphin, several at once, checking what the game logs |
+| `./strikers.sh dol [--sd] [--wii] [scenario ...]` | the same scenarios on boot.dol with the retail disc, or with `--sd` from an image of it on an SD card; `--wii` runs in Wii mode |
+| `./strikers.sh stress` | plays every stadium in every game mode with random captains and settings, to find crashes |
+| `./strikers.sh same` | checks that a cleanup still builds the same DOL |
+| `./strikers.sh same --disc` | checks that the ISO matches the one saved with `same --disc --keep` and lists the files that differ |
+
+The Dolphin tests need Felk's Dolphin with Python scripting, which `setup` builds from
+[dolphin-scripting](https://github.com/ultra-gc/dolphin-scripting). On macOS that needs
+`brew install cmake ninja pkg-config qt libusb`, on Windows Visual Studio with "Desktop development with C++".
+All commands are listed at the top of `strikers.sh`.
 
 `strikers.sh test [scenario ...]` makes a debug build in `build/ultra/test/` and plays the scenarios in
 `tests/scenarios.py`, as many at once as geckokit allows for the machine's cores (`AT_ONCE`, six on ten cores). A

@@ -1,0 +1,11 @@
+name: Idea
+description: Something you'd like to see in Super Mario Strikers Ultra
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How would it work in the game?
+    validations:
+      required: true

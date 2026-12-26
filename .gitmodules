@@ -1,4 +1,4 @@
 [submodule "geckokit"]
 	path = geckokit
-	url = ../geckokit
+	url = https://github.com/ultra-gc/geckokit.git
 	branch = master

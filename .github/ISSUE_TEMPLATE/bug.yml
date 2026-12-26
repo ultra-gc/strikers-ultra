@@ -1,0 +1,36 @@
+name: Bug
+description: Something in Super Mario Strikers Ultra is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what went wrong? Add a photo of the crash screen if there was one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: It's on the title screen.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: What do you play on?
+      options:
+        - GameCube, SD card version
+        - GameCube, patched ISO
+        - Wii, SD card version
+        - Wii, Nintendont
+        - Dolphin
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Game mode, rules and settings
+      description: Which ones did you have on?
