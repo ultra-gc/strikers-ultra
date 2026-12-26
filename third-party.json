@@ -1,0 +1,25 @@
+{
+  "ultra/art/title_logo.png": {
+    "from": "url",
+    "url": "https://img3.pixhost.to/images/6998/800495715_title_logo.png",
+    "file": true,
+    "sha256": "cca804f49913333fde5db9706841251c546b628951ecb2a04c813ad7b6f52726"
+  },
+  "ultra/art/impact": {
+    "from": "url",
+    "url": "https://downloads.sourceforge.net/corefonts/impact32.exe",
+    "root": "Impact.TTF",
+    "sha256": "d1597603ab5d98f7d4b71042bc4779869c2536a9890d3814197c4c98be39b6a9",
+    "files": 3,
+    "bytes": 180129
+  },
+  "mods/fatfs": {
+    "from": "url",
+    "url": "https://elm-chan.org/fsw/ff/arc/ff16.zip",
+    "mirrors": [{"from": "url", "url": "https://web.archive.org/web/2025id_/https://elm-chan.org/fsw/ff/arc/ff16.zip"}],
+    "root": "ff.c",
+    "sha256": "131cdd0c164dbb8e40f2b071f142875065872e7065e82b7d86105c7debd56c32",
+    "files": 9,
+    "bytes": 2301151
+  }
+}

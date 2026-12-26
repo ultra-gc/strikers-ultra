@@ -1,0 +1,4 @@
+[submodule "geckokit"]
+	path = geckokit
+	url = ../geckokit
+	branch = master

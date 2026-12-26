@@ -1,0 +1,10 @@
+# Build output, and the tools, ISOs and third-party files that setup fetches into the repo
+build/
+/tools/
+/iso/
+/reference/
+__pycache__/
+.DS_Store
+/ultra/art/title_logo.png
+/ultra/art/impact/
+/mods/

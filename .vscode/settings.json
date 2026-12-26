@@ -1,0 +1,12 @@
+{
+    // As .editorconfig, which VS Code only reads with an extension
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "editor.rulers": [120],
+    "[python]": {"editor.tabSize": 4, "editor.insertSpaces": true},
+    "[c]": {"editor.tabSize": 4, "editor.insertSpaces": true},
+    "[shellscript]": {"editor.tabSize": 2, "editor.insertSpaces": true}
+}

@@ -1,0 +1,5 @@
+-I.
+-I../../geckokit/geckokit/code
+-I../../build/ultra/art
+-std=gnu11
+-funsigned-char
